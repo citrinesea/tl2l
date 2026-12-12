@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TL2L</title>
+
+   <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Nunito+Sans">
+   <link href="https://fonts.googleapis.com/css2?family=Rock+3D&display=swap" rel="stylesheet">
+   <link rel="stylesheet" href="css2l/style.css">
+
+   <style>
+   </style>
+</head>
+<body>
+
+<div class="title">
+    <img src="img/keito.png">TL 2L<img src="img/yuuta.png">
+</div>
+<p>welcome to a simple randomizer tool made by pals to come up with creative tl choices. dataset is created by us and past tl choices we've made. do note that context will ultimately dictate which one you should choose. this is just here if you want to try something new!</p>
+
+<div class="big-container">
+
+    <div class="word-bin-holder">
+        <div class="word-bin">
+            <div class="word-bin-left">
+                <div class="kanji">仕様がない</div>
+                <div class="other-versions">しょうがない</div>
+                <div class="hiragana">shiyo ga nai (shou ga nai)</div>
+                <div class="english">It can't be helped</div>
+            </div>
+
+            <div class="word-bin-right">
+                  <button class="generateButton" id="generateButton" data-library="shoganai" data-target="shoganaiOutput" data-count="1">click for inspo</button>
+                <div class="meaning"><p id="shoganaiOutput" class="output"></p></div>
+            </div>
+            
+        </div>
+
+        <div class="word-bin">
+            <div class="word-bin-left">
+                <div class="kanji">正直に</div>
+                <div class="other-versions">しょうじきに</div>
+                <div class="hiragana">shōjiki ni</div>
+                <div class="english">Honestly, frankly... (revealing something out of honesty)</div>
+            </div>
+
+            <div class="word-bin-right">
+                  <button class="generateButton" id="generateButton" data-library="shoujikini" data-target="shoujikiniOutput" data-count="1">click for inspo</button>
+                <div class="meaning"><p id="shoujikiniOutput" class="output"></p></div>
+            </div>
+            
+        </div>
+        
+        <div class="word-bin">
+            <div class="word-bin-left">
+                <div class="kanji">実は</div>
+                <div class="other-versions">じつは</div>
+                <div class="hiragana">jitsu wa</div>
+                <div class="english">Actually... (revealing something that happened)</div>
+            </div>
+
+            <div class="word-bin-right">
+                  <button class="generateButton" id="generateButton" data-library="jitsuwa" data-target="jitsuwaOutput" data-count="1">click for inspo</button>
+                <div class="meaning"><p id="jitsuwaOutput" class="output"></p></div>
+            </div>
+            
+        </div>
+            
+    </div>
+
+</div>
+
+<script>
+    const translationHolderLibraries = {
+    shoganai: ["What can you do?", "What else can I do?", "No point in trying, huh?", "There's no point", "Nothing can be done", "There's nothing that can remedy this", "There's no way out of it", "That's just how it'll have to be", "There's no way around it", "I suppose this will do", "There's no reason to dwell", "We'll have to make peace with it", "We're out of options", "We're out of luck", "C'est la vie", "Oh well", "Guess we have no choice", "Guess we'll just have to wait", "There's nothing to be done", "Nothing we can do about it", "All we can do is watch", "All we can do is hope for the best"],
+    shoujikini: ["Frankly speaking", "I gotta be honest here", "To tell you the truth", "I confess"],
+    jitsuwa: ["Here's the deal"]
+  };
+
+  function getRandomWords(libraryName, count) {
+    const list = [...translationHolderLibraries[libraryName]];
+    const results = [];
+    const limit = Math.min(count, list.length);
+
+    for (let i = 0; i < limit; i++) {
+      const randomIndex = Math.floor(Math.random() * list.length);
+      results.push(list[randomIndex]);
+      list.splice(randomIndex, 1);
+    }
+
+    return results.join(", ");
+  }
+
+  document.querySelectorAll(".generateButton").forEach(button => {
+    button.addEventListener("click", () => {
+      const library = button.dataset.library;
+      const count = parseInt(button.dataset.count, 10) || 1;
+      const targetId = button.dataset.target;
+
+      const outputElement = document.getElementById(targetId);
+      outputElement.textContent = getRandomWords(library, count);
+    });
+  });
+
+</script>
+
+
+</body>
+</html>

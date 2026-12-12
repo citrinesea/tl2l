@@ -1,0 +1,68 @@
+
+    .title {
+        font-size: 35px;
+        margin: 0 auto;
+        align-content: center;
+    }
+        .word-bin-holder {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+        .word-bin {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+        
+        .kanji {
+            font-size: 35px;
+            font-weight: bold;
+            color: rgb(5, 93, 65)
+        }
+        .other-versions {
+            font-size: 20px;
+            font-weight: bold;
+        }
+        .hiragana {
+            font-style: italic;
+        }
+
+            /* CSS - Adopted from button 74 from https://getcssscan.com/css-buttons-examples*/
+            .generateButton {
+            background-color: #ffffff;
+            border: 2px solid #006949;
+            border-radius: 30px;
+            box-shadow: #422800 4px 4px 0 0;
+            color: #422800;
+            cursor: pointer;
+            display: inline-block;
+            font-weight: bold;
+            font-size: 14px;
+            padding: 0 18px;
+            line-height: 50px;
+            text-align: center;
+            text-decoration: none;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: manipulation;
+            }
+
+            .generateButton:hover {
+            background-color: #fff;
+            }
+
+            .generateButton:active {
+            box-shadow: #422800 2px 2px 0 0;
+            transform: translate(2px, 2px);
+            }
+
+            @media (max-width: 768px) { 
+                .generateButton {
+                    min-width: 120px;
+                    padding: 0 25px;
+                    line-height: 25px;
+                }
+                .word-bin-holder {
+                    display: grid;
+                    grid-template-columns: 1fr;
+                }
+            }
